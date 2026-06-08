@@ -1,9 +1,9 @@
 import type { Priority } from "@/data/siteContent";
 
 const priorityStyles: Record<Priority, string> = {
-  P0: "border-rose-400/30 bg-rose-400/10 text-rose-200",
-  P1: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
-  P2: "border-amber-400/30 bg-amber-400/10 text-amber-200",
+  P0: "border-[rgba(216,109,76,0.4)] bg-[rgba(216,109,76,0.12)] text-[#ffd4c6]",
+  P1: "border-[rgba(200,216,232,0.35)] bg-[rgba(200,216,232,0.1)] text-[#d8e6f5]",
+  P2: "border-[rgba(214,177,107,0.35)] bg-[rgba(214,177,107,0.1)] text-[#f0ddae]",
 };
 
 export default function PriorityBadge({ priority }: { priority: Priority }) {

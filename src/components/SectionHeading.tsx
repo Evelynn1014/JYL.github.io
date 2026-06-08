@@ -10,10 +10,17 @@ export default function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="max-w-3xl">
-      <p className="mb-3 text-xs uppercase tracking-[0.28em] text-cyan-300/80">{eyebrow}</p>
-      <h2 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-sm leading-7 text-slate-300/78 sm:text-base">{description}</p>
+    <div className="max-w-4xl">
+      <div className="mb-4 flex items-center gap-4">
+        <span className="inline-flex rounded-full border border-[--border-strong] bg-[--panel-soft] px-3 py-1 text-[10px] uppercase tracking-[0.32em] text-[--accent-gold]">
+          {eyebrow}
+        </span>
+        <span className="h-px flex-1 bg-[linear-gradient(90deg,var(--accent-gold),transparent)]" />
+      </div>
+      <h2 className="max-w-3xl text-4xl font-semibold leading-none tracking-[-0.04em] text-[--text-main] sm:text-5xl">
+        {title}
+      </h2>
+      <p className="mt-5 max-w-3xl text-sm leading-8 text-[--text-muted] sm:text-base">{description}</p>
     </div>
   );
 }

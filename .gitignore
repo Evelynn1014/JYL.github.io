@@ -11,7 +11,20 @@ node_modules
 dist
 dist-ssr
 *.local
-.trae
+.trae/*
+!.trae/skills/
+!.trae/skills/frontend-design/
+!.trae/skills/frontend-design/SKILL.md
+!.trae/vendor/
+!.trae/vendor/claude-code/
+!.trae/vendor/claude-code/plugins/
+!.trae/vendor/claude-code/plugins/frontend-design/
+!.trae/vendor/claude-code/plugins/frontend-design/README.md
+!.trae/vendor/claude-code/plugins/frontend-design/.claude-plugin/
+!.trae/vendor/claude-code/plugins/frontend-design/.claude-plugin/plugin.json
+!.trae/vendor/claude-code/plugins/frontend-design/skills/
+!.trae/vendor/claude-code/plugins/frontend-design/skills/frontend-design/
+!.trae/vendor/claude-code/plugins/frontend-design/skills/frontend-design/SKILL.md
 
 # Editor directories and files
 .vscode/*

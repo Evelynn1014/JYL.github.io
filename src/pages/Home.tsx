@@ -9,79 +9,109 @@ export default function Home() {
   return (
     <SiteLayout>
       <div className="space-y-24 pb-8">
-        <section className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl shadow-cyan-950/20 sm:p-10"
+            className="dossier-panel overflow-hidden px-7 py-8 sm:px-10 sm:py-12"
           >
-            <p className="mb-4 text-xs uppercase tracking-[0.32em] text-cyan-200/80">Job Facing Technical Narrative</p>
-            <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              把大模型学习过程，
-              <span className="block text-cyan-300">变成招聘方能快速验证的在线作品。</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-300/90 sm:text-lg">
-              {siteMeta.summary}
-            </p>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">{siteMeta.target}</p>
+            <div className="grid gap-10 lg:grid-cols-[120px_1fr]">
+              <div className="flex lg:justify-center">
+                <div className="border border-[--border-soft] px-3 py-4 text-[10px] uppercase tracking-[0.35em] text-[--text-faint] lg:[writing-mode:vertical-rl]">
+                  LLM Career Narrative
+                </div>
+              </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              {heroTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-cyan-300/15 bg-cyan-300/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-cyan-100"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+              <div>
+                <p className="eyebrow mb-5">Public Technical Identity</p>
+                <h1 className="max-w-4xl text-5xl font-semibold leading-[0.92] tracking-[-0.05em] text-[--text-main] sm:text-6xl lg:text-7xl">
+                  把大模型学习过程，
+                  <span className="mt-2 block text-[--accent-gold]">做成一份招聘方愿意停下来看的公开档案。</span>
+                </h1>
+                <div className="meta-rule mt-7" />
+                <p className="mt-7 max-w-3xl text-base leading-8 text-[--text-muted] sm:text-lg">
+                  {siteMeta.summary}
+                </p>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-[--text-faint]">{siteMeta.target}</p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                to="/learning-system"
-                className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-medium text-slate-950 transition hover:bg-cyan-200"
-              >
-                查看学习体系
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-sm text-white transition hover:bg-white/5"
-              >
-                查看项目与证据
-              </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {heroTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-[--border-soft] bg-[--panel-soft] px-3 py-2 text-[11px] uppercase tracking-[0.22em] text-[--accent-ice]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-10 flex flex-wrap gap-4">
+                  <Link
+                    to="/learning-system"
+                    className="inline-flex items-center gap-2 border border-[--accent-gold] bg-[--accent-gold] px-5 py-3 text-sm font-medium text-[#1a1208] transition hover:translate-x-1 hover:bg-[#e6c380]"
+                  >
+                    查看学习体系
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center gap-2 border border-[--border-strong] px-5 py-3 text-sm text-[--text-main] transition hover:border-[--accent-coral] hover:text-[--accent-coral]"
+                  >
+                    查看项目与证据
+                  </Link>
+                </div>
+              </div>
             </div>
           </motion.div>
 
-          <div className="grid gap-4">
-            {quickFacts.map((fact, index) => (
-              <motion.div
-                key={fact.label}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="rounded-[1.75rem] border border-white/10 bg-slate-950/55 p-5"
-              >
-                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{fact.label}</p>
-                <p className="mt-3 text-lg font-medium text-slate-100">{fact.value}</p>
-              </motion.div>
-            ))}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+            <div className="dossier-panel px-5 py-6">
+              <p className="eyebrow">Profile</p>
+              <p className="mt-4 font-display text-3xl leading-none text-[--text-main]">从学习者到可验证候选人</p>
+              <p className="mt-4 text-sm leading-7 text-[--text-muted]">
+                主页的使命不是展示“我关注了哪些领域”，而是把学习树、项目映射和执行证据收束成一个清晰的招聘叙事。
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              {quickFacts.map((fact, index) => (
+                <motion.div
+                  key={fact.label}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.08 * index }}
+                  className="dossier-panel px-5 py-5"
+                >
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-[--text-faint]">{fact.label}</p>
+                  <p className="mt-3 text-lg font-medium text-[--text-main]">{fact.value}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <SectionHeading
-            eyebrow="Current Focus"
-            title="不是堆名词，而是构建一套可讲清、可落地、可验证的能力结构。"
-            description="当前主页的定位不是个人博客，而是求职用的技术说明书。它强调你的学习方法、项目判断和持续投入，而不是零散地展示仓库数量。"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {focusItems.map((item) => (
-              <div key={item.title} className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{item.title}</p>
-                <p className="mt-3 text-lg font-medium text-white">{item.value}</p>
-                <p className="mt-3 text-sm leading-7 text-slate-400">{item.detail}</p>
+        <section className="grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+          <div className="dossier-panel px-7 py-8 sm:px-8">
+            <SectionHeading
+              eyebrow="Current Focus"
+              title="不是堆名词，而是让每一块能力都带着完成标准。"
+              description="当前主页的重点不是做“懂很多术语”的人设，而是明确你的学习方法：P0 先打穿，项目挂章节，证据对外公开。这样招聘方看到的不是兴趣列表，而是判断力。"
+            />
+          </div>
+
+          <div className="grid gap-4">
+            {focusItems.map((item, index) => (
+              <div
+                key={item.title}
+                className={`dossier-panel px-5 py-5 ${index === 1 ? "translate-x-0 xl:translate-x-8" : ""}`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-[--text-faint]">{item.title}</p>
+                  <span className="text-sm text-[--accent-coral]">{`0${index + 1}`}</span>
+                </div>
+                <p className="mt-4 font-display text-3xl leading-none text-[--text-main]">{item.value}</p>
+                <p className="mt-4 text-sm leading-7 text-[--text-muted]">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -90,27 +120,52 @@ export default function Home() {
         <section className="space-y-8">
           <SectionHeading
             eyebrow="Capability Map"
-            title="当前展示的不是“会用几个框架”，而是完整的大模型学习框架。"
-            description="你现在的核心叙事应当围绕五条主线展开：基础原理、训练与对齐、推理与服务、RAG 与 Agent、评测与工程。每一条都需要在后续页面里给出项目和证据。"
+            title="当前展示的不是“会用几个框架”，而是一整套大模型学习框架。"
+            description="主页用五条主线组织内容：基础原理、训练与对齐、推理与服务、RAG 与 Agent、评测与工程。接下来的页面分别负责证明这五条线不是空话。"
           />
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
             {learningModules.map((module, index) => {
               const icons = [BookOpenText, Sparkles, BriefcaseBusiness, Sparkles, BookOpenText];
               const Icon = icons[index % icons.length];
+              const spanClass = index === 0 ? "md:col-span-2 xl:col-span-2" : "xl:col-span-1";
               return (
-                <div
-                  key={module.title}
-                  className="group rounded-[1.75rem] border border-white/10 bg-slate-950/55 p-5 transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-slate-950/70"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-200">
-                    <Icon size={18} />
+                <div key={module.title} className={`dossier-panel px-5 py-6 ${spanClass}`}>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center border border-[--border-soft] bg-[--panel-soft] text-[--accent-gold]">
+                      <Icon size={18} />
+                    </div>
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-[--text-faint]">{`0${index + 1}`}</span>
                   </div>
-                  <h3 className="mt-5 text-lg font-medium text-white">{module.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-400">{module.description}</p>
+                  <h3 className="mt-12 text-2xl font-semibold leading-tight text-[--text-main]">{module.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-[--text-muted]">{module.description}</p>
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        <section className="grid gap-4 lg:grid-cols-4">
+          <div className="dossier-panel px-5 py-6 lg:col-span-2">
+            <p className="eyebrow">What Makes This Different</p>
+            <p className="mt-4 font-display text-4xl leading-none text-[--text-main]">
+              学习树、项目地图、证据页面这三层同时存在。
+            </p>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[--text-muted]">
+              大多数个人主页只有项目列表，或者只有一堆“我会什么”。这版主页更像一份研究档案：用结构证明你的判断，用项目证明你的选择，用证据证明你的持续投入。
+            </p>
+          </div>
+
+          <div className="dossier-panel px-5 py-6">
+            <p className="eyebrow">Output Form</p>
+            <p className="mt-4 text-3xl font-semibold text-[--accent-gold]">Knowledge Base</p>
+            <p className="mt-3 text-sm leading-7 text-[--text-muted]">知识库不是附件，而是这个主页背后的内容引擎。</p>
+          </div>
+
+          <div className="dossier-panel px-5 py-6">
+            <p className="eyebrow">Hiring Value</p>
+            <p className="mt-4 text-3xl font-semibold text-[--accent-coral]">Proof Over Claims</p>
+            <p className="mt-3 text-sm leading-7 text-[--text-muted]">让招聘方优先看到方法、产出与判断，而不是自我评价。</p>
           </div>
         </section>
       </div>

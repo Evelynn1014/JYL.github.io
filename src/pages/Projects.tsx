@@ -3,32 +3,54 @@ import SectionHeading from "@/components/SectionHeading";
 import SiteLayout from "@/components/SiteLayout";
 import { evidenceItems, projectMappings, timeline } from "@/data/siteContent";
 
+const evidencePrinciples = [
+  {
+    icon: Github,
+    title: "项目不是收藏夹",
+    detail: "仓库应该服务于学习主线，而不是把 trending 列表搬过来。",
+  },
+  {
+    icon: LibraryBig,
+    title: "证据不是口号",
+    detail: "知识库、路线图、页面和项目，比“我很热爱”更能说明问题。",
+  },
+  {
+    icon: MapPinned,
+    title: "持续性更重要",
+    detail: "阶段推进和复盘比一次性包装更能打动招聘方。",
+  },
+];
+
 export default function Projects() {
   return (
     <SiteLayout>
       <div className="space-y-20 pb-8">
-        <section className="space-y-8">
-          <SectionHeading
-            eyebrow="Projects & Evidence"
-            title="项目不是为了凑数量，而是为了证明我在按结构学习。"
-            description="这一页把两类东西放在一起：一类是你主动选择的学习项目，一类是你已经产出的可验证证据。前者说明判断力，后者说明执行力。"
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
-              <Github className="text-cyan-300" size={20} />
-              <p className="mt-4 text-lg font-medium text-white">项目不是收藏夹</p>
-              <p className="mt-3 text-sm leading-7 text-slate-400">每个项目都对应具体学习章节，而不是随意罗列热门仓库。</p>
-            </div>
-            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
-              <LibraryBig className="text-cyan-300" size={20} />
-              <p className="mt-4 text-lg font-medium text-white">证据不是口号</p>
-              <p className="mt-3 text-sm leading-7 text-slate-400">知识库、站点、路线图和页面，比“我很热爱”更能说明问题。</p>
-            </div>
-            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
-              <MapPinned className="text-cyan-300" size={20} />
-              <p className="mt-4 text-lg font-medium text-white">持续性比一次性包装更重要</p>
-              <p className="mt-3 text-sm leading-7 text-slate-400">阶段推进和复盘记录，能让招聘方看到你是长期投入而不是临时突击。</p>
-            </div>
+        <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+          <div className="dossier-panel px-7 py-8">
+            <SectionHeading
+              eyebrow="Projects & Evidence"
+              title="项目不是为了凑数量，而是为了证明我在按结构学习。"
+              description="这一页把两类东西放在一起：一类是你主动选择的学习项目，一类是你已经产出的公开证据。前者说明判断力，后者说明执行力。"
+            />
+          </div>
+
+          <div className="grid gap-4">
+            {evidencePrinciples.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`dossier-panel px-5 py-5 ${index === 1 ? "xl:translate-x-8" : ""}`}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <Icon className="text-[--accent-gold]" size={18} />
+                    <span className="text-sm text-[--text-faint]">{`0${index + 1}`}</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-3xl leading-none text-[--text-main]">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-[--text-muted]">{item.detail}</p>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -36,32 +58,43 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Selected Repositories"
             title="当前用于构建大模型能力画像的核心开源项目"
-            description="这里只保留真正承担学习职责的项目，不用无关项目稀释叙事。"
+            description="这里只保留真正承担学习职责的项目，不用无关仓库稀释你的主叙事。"
           />
-          <div className="grid gap-4 lg:grid-cols-2">
-            {projectMappings.map((project) => (
+
+          <div className="space-y-4">
+            {projectMappings.map((project, index) => (
               <a
                 key={project.name}
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-[1.75rem] border border-white/10 bg-slate-950/55 p-6 transition hover:-translate-y-1 hover:border-cyan-300/30"
+                className="group dossier-panel block px-6 py-6 transition hover:border-[--accent-coral]"
               >
-                <div className="flex items-start justify-between gap-4">
+                <div className="grid gap-5 xl:grid-cols-[120px_220px_1fr_40px] xl:items-start">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.24em] text-cyan-300/75">{project.chapter}</p>
-                    <h3 className="mt-3 text-2xl font-semibold text-white">{project.name}</h3>
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-[--text-faint]">{`Repo 0${index + 1}`}</p>
                   </div>
-                  <ArrowUpRight className="text-slate-500 transition group-hover:text-cyan-200" size={18} />
+                  <div>
+                    <p className="font-display text-3xl leading-none text-[--text-main]">{project.name}</p>
+                    <p className="mt-3 text-sm leading-7 text-[--text-muted]">{project.chapter}</p>
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      {project.coverage.map((item) => (
+                        <span
+                          key={item}
+                          className="border border-[--border-soft] bg-[--panel-soft] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[--accent-ice]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="mt-4 text-sm leading-7 text-[--text-muted]">{project.recommendation}</p>
+                  </div>
+                  <div className="flex justify-end text-[--accent-gold] transition group-hover:translate-x-1">
+                    <ArrowUpRight size={18} />
+                  </div>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.coverage.map((item) => (
-                    <span key={item} className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-4 text-sm leading-7 text-slate-400">{project.recommendation}</p>
               </a>
             ))}
           </div>
@@ -71,20 +104,23 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Evidence"
             title="这些输出是当前最适合对外展示的证据。"
-            description="后续你还可以继续补英文版、简历下载和更深的项目介绍页，但现在这些已经足以作为第一版公开资产。"
+            description="这部分不是“更多链接”，而是当前招聘场景下最该被看见的证据集合。"
           />
+
           <div className="grid gap-4 lg:grid-cols-2">
-            {evidenceItems.map((item) => (
+            {evidenceItems.map((item, index) => (
               <a
                 key={item.title}
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-6 transition hover:border-cyan-300/30 hover:bg-white/[0.05]"
+                className={`dossier-panel block px-6 py-6 transition hover:border-[--accent-gold] ${
+                  index === 1 ? "lg:translate-y-10" : ""
+                }`}
               >
-                <p className="text-xs uppercase tracking-[0.24em] text-cyan-300/75">{item.type}</p>
-                <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-slate-400">{item.description}</p>
+                <p className="eyebrow">{item.type}</p>
+                <h3 className="mt-4 font-display text-4xl leading-none text-[--text-main]">{item.title}</h3>
+                <p className="mt-5 text-sm leading-7 text-[--text-muted]">{item.description}</p>
               </a>
             ))}
           </div>
@@ -94,15 +130,21 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Timeline"
             title="当前学习推进的阶段化路径"
-            description="它不是简历式的一锤子总结，而是明确展示出你如何一步步把学习计划转成结构化成果。"
+            description="它不是一锤子买卖式的总结，而是明确展示你如何一步步把学习计划变成结构化输出。"
           />
+
           <div className="space-y-4">
-            {timeline.map((item) => (
-              <div key={item.phase} className="grid gap-4 rounded-[1.75rem] border border-white/10 bg-slate-950/55 p-6 md:grid-cols-[140px_1fr]">
-                <p className="text-xs uppercase tracking-[0.24em] text-cyan-300/75">{item.phase}</p>
-                <div>
-                  <h3 className="text-xl font-medium text-white">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-400">{item.detail}</p>
+            {timeline.map((item, index) => (
+              <div key={item.phase} className="dossier-panel px-6 py-6">
+                <div className="grid gap-5 md:grid-cols-[120px_1fr]">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-[--accent-gold]">{item.phase}</p>
+                    <p className="mt-4 font-display text-5xl leading-none text-[--text-faint]">{`0${index + 1}`}</p>
+                  </div>
+                  <div>
+                    <h3 className="font-display text-4xl leading-none text-[--text-main]">{item.title}</h3>
+                    <p className="mt-5 max-w-3xl text-sm leading-7 text-[--text-muted]">{item.detail}</p>
+                  </div>
                 </div>
               </div>
             ))}
