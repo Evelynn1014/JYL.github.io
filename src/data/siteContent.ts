@@ -26,7 +26,7 @@ export const siteMeta = {
   name: "大模型方向求职主页",
   role: "大模型 / AI Agent / 系统工程方向学习者",
   summary:
-    "把大模型学习体系、项目实践和方法论整理成可公开验证的在线作品，用于求职展示与持续迭代。",
+    "整理大模型方向的学习路线、项目实践和公开输出，用于求职展示。",
   target: "目标岗位：大模型应用工程、Agent 工程、AI 基础设施/平台、推理与评测方向",
   githubUrl: "https://github.com/Evelynn1014/JYL.github.io",
 };
@@ -44,19 +44,19 @@ export const heroTags = [
 
 export const focusItems = [
   {
-    title: "主线目标",
-    value: "秋招导向的大模型能力补强",
-    detail: "不是泛泛看资料，而是建立可解释、可工程落地、可展示的知识体系。",
+    title: "当前目标",
+    value: "补齐大模型核心能力",
+    detail: "围绕基础原理、训练、推理、RAG、Agent 和评测工程推进。",
   },
   {
-    title: "当前策略",
-    value: "P0 先打穿，P1 逐步补齐",
-    detail: "优先完成基础原理、训练、推理、RAG、Agent、评测与工程六大主线。",
+    title: "学习方法",
+    value: "P0 优先，项目挂章节",
+    detail: "先完成高频核心内容，再用项目和知识库做验证。",
   },
   {
-    title: "展示方式",
-    value: "结构 + 项目 + 证据",
-    detail: "每个学习模块都尽量落实到项目、页面、知识库或阶段输出上。",
+    title: "公开输出",
+    value: "知识库、项目、路线图",
+    detail: "把学习过程变成可以被查看和验证的输出。",
   },
 ];
 
@@ -110,35 +110,35 @@ export const projectMappings: ProjectMapping[] = [
     repoUrl: "https://github.com/datawhalechina/happy-llm",
     chapter: "4.1 + 4.2 + 4.5 + 4.6",
     coverage: ["Transformer", "预训练", "SFT", "LoRA/QLoRA", "RAG", "Agent"],
-    recommendation: "系统化教材型项目，用来串起从原理到应用的主线。",
+    recommendation: "系统化教材型项目，适合串起从原理到应用的主线。",
   },
   {
     name: "llm-from-scratch",
     repoUrl: "https://github.com/fangpin/llm-from-scratch",
     chapter: "4.1 基础原理",
     coverage: ["Attention", "Tokenizer", "训练循环", "从零实现"],
-    recommendation: "适合手撸模型内部结构，把抽象概念落到代码实现。",
+    recommendation: "适合从代码层理解模型结构和训练流程。",
   },
   {
     name: "minimind",
     repoUrl: "https://github.com/jingyaogong/minimind",
     chapter: "4.1 + 4.2 + 4.4 + 4.6 + 4.7",
     coverage: ["从零实现 LLM", "Tokenizer", "Pretrain/SFT/LoRA/DPO", "RLAIF", "Tool Use / Agentic RL", "评测与服务"],
-    recommendation: "它不是单一的入门小模型项目，而是一套覆盖模型结构、训练、对齐、工具调用、评测和服务的全流程学习仓库，适合拿来串起大模型工程主线。",
+    recommendation: "覆盖模型结构、训练、对齐、工具调用、评测和服务，适合串起完整主线。",
   },
   {
     name: "self-llm",
     repoUrl: "https://github.com/datawhalechina/self-llm",
     chapter: "4.4 推理与服务",
     coverage: ["部署", "Web Demo", "LangChain 集成", "LoRA 微调"],
-    recommendation: "偏部署和调用，让开源模型真正跑起来。",
+    recommendation: "偏部署和调用，适合补推理与服务这一块。",
   },
   {
     name: "helixent",
     repoUrl: "https://github.com/MagicCube/helixent",
     chapter: "4.6 Tool Use / Agent / Harness",
     coverage: ["Agent Loop", "Skills", "Coding Agent", "Plan Mode"],
-    recommendation: "用于理解 Coding Agent 的内核设计和技能系统。",
+    recommendation: "用于理解 Coding Agent 的技能系统和执行框架。",
   },
   {
     name: "deer-flow",
@@ -152,7 +152,7 @@ export const projectMappings: ProjectMapping[] = [
     repoUrl: "https://github.com/MagicCube/agentara",
     chapter: "4.6 Tool Use / Agent / Harness",
     coverage: ["Session", "Task Scheduling", "Long-term Memory", "Multi-channel Messaging"],
-    recommendation: "偏 Agent 产品化和会话/任务调度层。",
+    recommendation: "偏 Agent 产品化以及会话、任务调度层。",
   },
 ];
 
